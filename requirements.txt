@@ -1,0 +1,13 @@
+
+streamlit
+pandas
+numpy
+plotly
+requests
+python-dotenv
+pydeck
+geopandas
+shapely
+scikit-learn
+scipy
+pytest
