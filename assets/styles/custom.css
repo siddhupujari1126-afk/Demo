@@ -1,0 +1,67 @@
+
+/* AtmoSync - Dark Environmental Intelligence Theme */
+
+:root {
+    --background: #071426;
+    --sidebar: #0A192B;
+    --panel: #10233D;
+    --panel-hover: #173451;
+    --accent: #00B8D9;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --border: #203650;
+}
+
+.stApp {
+    background-color: var(--background);
+    color: var(--text-primary);
+}
+
+[data-testid="stSidebar"] {
+    background-color: var(--sidebar);
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+h1, h2, h3 {
+    color: var(--text-primary);
+}
+
+p, label {
+    color: var(--text-secondary);
+}
+
+[data-testid="stMetric"] {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--accent);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary);
+}
+
+.stButton > button {
+    background-color: var(--accent);
+    color: #071426;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.stButton > button:hover {
+    background-color: #38D5F0;
+    color: #071426;
+}
+
+hr {
+    border-color: var(--border);
+}

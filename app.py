@@ -1,29 +1,91 @@
 
 import streamlit as st
-from dotenv import load_dotenv
-import os
 
-load_dotenv()
+from config.constants import APP_NAME, APP_TAGLINE, APP_VERSION
+from config.theme import configure_page
+from config.settings import HISTORICAL_DATA_PATH, REFERENCE_DATA_PATH
 
-st.set_page_config(
-    page_title="India Environment Monitor",
-    page_icon="🌍",
-    layout="wide"
+configure_page()
+
+# Main header
+st.title("🌍 AtmoSync")
+
+st.markdown(
+    f"### {APP_TAGLINE}"
 )
 
-st.title("🌍 India Environment Monitoring Dashboard")
+st.caption(f"Version {APP_VERSION}")
 
-st.subheader("Weather and Air Pollution Management")
+st.divider()
 
-st.info("Welcome to the India Environment Monitoring System")
+st.subheader("Air Pollution Index Dashboard")
 
-st.metric("Project Status", "Running")
+st.write(
+    """
+    AtmoSync is an environmental monitoring and analytical
+    platform designed to understand India's air pollution,
+    weather patterns and environmental changes.
 
-st.write("Monitor India's environmental conditions using live API data.")
+    Explore historical environmental trends and monitor
+    current environmental conditions through separate
+    analytical modules.
+    """
+)
 
-google_api_key = os.getenv("GOOGLE_API_KEY")
+# Dataset status
+st.subheader("Data Source Status")
 
-if google_api_key:
-    st.success("Google API configuration detected.")
-else:
-    st.warning("Google API key not configured.")
+col1, col2 = st.columns(2)
+
+with col1:
+    st.markdown("#### Historical Dataset")
+
+    if HISTORICAL_DATA_PATH.exists():
+        st.success("Historical dataset file found.")
+    else:
+        st.warning("Historical dataset not yet added.")
+
+with col2:
+    st.markdown("#### Air Pollution Reference")
+
+    if REFERENCE_DATA_PATH.exists():
+        st.success("India air pollution reference file found.")
+    else:
+        st.warning("Reference dataset not yet added.")
+
+st.divider()
+
+# Dashboard navigation overview
+st.subheader("Explore AtmoSync")
+
+col1, col2, col3 = st.columns(3)
+
+with col1:
+    st.markdown("### 📊")
+    st.markdown("**Historical Intelligence**")
+    st.write(
+        "Explore historical pollution, weather and "
+        "environmental trends."
+    )
+
+with col2:
+    st.markdown("### 🌤️")
+    st.markdown("**Live Monitoring**")
+    st.write(
+        "Monitor current weather conditions and "
+        "air quality using live data sources."
+    )
+
+with col3:
+    st.markdown("### 🔍")
+    st.markdown("**Environmental Insights**")
+    st.write(
+        "Identify anomalies, seasonal patterns and "
+        "historical versus live differences."
+    )
+
+st.divider()
+
+st.caption(
+    "AtmoSync | India Environmental Intelligence & Monitoring System"
+)
