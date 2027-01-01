@@ -1,42 +1,42 @@
 
 from services.historical_data_service import get_historical_data
+from core.data_normalizer import normalize_historical_data
 
 from analytics.pollution_analysis import (
-    get_aqi_statistics,
+    get_aqi_summary,
     get_aqi_category_distribution,
-    get_dominant_pollutants,
-    get_highest_pollution_days,
-    get_lowest_pollution_days,
-    get_pollution_summary,
+    get_yearly_aqi_trend,
+    get_monthly_aqi_trend,
+    get_daily_aqi_trend,
+    get_main_pollutant_distribution,
 )
 
 
 def main():
-    print("=" * 55)
-    print("ATMOSYNC - POLLUTION ANALYSIS ENGINE")
-    print("=" * 55)
+    print("AtmoSync AQI Analytics Test Started!")
 
-    df, report = get_historical_data()
+    df, _ = get_historical_data()
+    df = normalize_historical_data(df)
 
-    print("\n1. AQI STATISTICS")
-    print(get_aqi_statistics(df))
+    print("\n1. AQI SUMMARY")
+    print(get_aqi_summary(df))
 
     print("\n2. AQI CATEGORY DISTRIBUTION")
-    print(get_aqi_category_distribution(df).to_string(index=False))
+    print(get_aqi_category_distribution(df))
 
-    print("\n3. DOMINANT POLLUTANTS")
-    print(get_dominant_pollutants(df).to_string(index=False))
+    print("\n3. YEARLY AQI TREND")
+    print(get_yearly_aqi_trend(df))
 
-    print("\n4. HIGHEST POLLUTION DAYS")
-    print(get_highest_pollution_days(df).to_string(index=False))
+    print("\n4. MONTHLY AQI TREND")
+    print(get_monthly_aqi_trend(df))
 
-    print("\n5. LOWEST POLLUTION DAYS")
-    print(get_lowest_pollution_days(df).to_string(index=False))
+    print("\n5. DAILY AQI TREND")
+    print(get_daily_aqi_trend(df).head())
 
-    print("\n6. CONSOLIDATED SUMMARY")
-    summary = get_pollution_summary(df)
-    print("Analysis sections:", list(summary.keys()))
+    print("\n6. MAIN POLLUTANT DISTRIBUTION")
+    print(get_main_pollutant_distribution(df))
 
+    print("\nAQI ANALYTICS TEST COMPLETED!")
 
 
 if __name__ == "__main__":
